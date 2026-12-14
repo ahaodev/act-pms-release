@@ -39,12 +39,17 @@ steps:
     with:
       file_path: './app.apk'
       version: ${{ github.ref_name }}
+      ref: ${{ github.ref }}
+      ref_name: ${{ github.ref_name }}
+      sha: ${{ github.sha }}
       changelog_file: ${{ steps.notes.outputs.changelog_file }}
       project_name: ${{ vars.PROJECT_NAME }}
       package_name: ${{ vars.PACKAGE_NAME }}
       access_token: ${{ secrets.ACCESS_TOKEN }}
       release_url: ${{ secrets.RELEASE_URL }}
 ```
+
+Forgejo Actions 的 Docker Action 只允许 `runs.env` 引用 `inputs` 上下文，因此发布 Action 的运行上下文（`ref` / `ref_name` / `sha`）必须由调用方通过输入传入；未传时回退到调用环境中的 `GITHUB_REF` / `GITHUB_REF_NAME` / `GITHUB_SHA`。
 
 生产环境建议将 `@main` 固定为已发布的 tag 或提交 SHA。
 
@@ -57,6 +62,7 @@ steps:
 | `artifact_name` | 制品显示名称 | 文件名 |
 | `os` / `arch` | 目标平台和架构 | `android` / `universal` |
 | `access_token` / `release_url` | PMS 令牌和 API 地址 | 必填 |
+| `ref` / `ref_name` / `sha` | Actions 运行上下文，供上传时填充 `drone_*` 与日志范围 | 回退到 `GITHUB_REF` / `GITHUB_REF_NAME` / `GITHUB_SHA` |
 
 ## Docker
 

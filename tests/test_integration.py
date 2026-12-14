@@ -109,9 +109,12 @@ exit "${PUBLISH_EXIT:-0}"
 
     def test_docker_action_passes_github_compatible_context(self):
         action = (ROOT / 'action.yml').read_text()
-        self.assertIn('PMS_ACTION_REF: ${{ github.ref }}', action)
-        self.assertIn('PMS_ACTION_REF_NAME: ${{ github.ref_name }}', action)
-        self.assertIn('PMS_ACTION_SHA: ${{ github.sha }}', action)
+        self.assertIn('PMS_ACTION_REF: ${{ inputs.ref }}', action)
+        self.assertIn('PMS_ACTION_REF_NAME: ${{ inputs.ref_name }}', action)
+        self.assertIn('PMS_ACTION_SHA: ${{ inputs.sha }}', action)
+        # Forgejo rejects github context in Docker action runs.env; inputs are portable.
+        runs = action.split('runs:\n', 1)[1]
+        self.assertNotIn('${{ github.', runs)
 
     def test_installed_command_alias_finds_sibling_scripts(self):
         alias = self.scripts / 'pms-releaser'

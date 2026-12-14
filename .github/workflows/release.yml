@@ -35,6 +35,9 @@ jobs:
         with:
           file_path: './pms-releaser-source.tar.gz'
           version: ${{ github.ref_name }}
+          ref: ${{ github.ref }}
+          ref_name: ${{ github.ref_name }}
+          sha: ${{ github.sha }}
           changelog_file: ${{ steps.changelog.outputs.changelog_file }}
           project_name: ${{ vars.PROJECT_NAME }}   # set in repo/org variables
           package_name: ${{ vars.PACKAGE_NAME }}   # set in repo/org variables
