@@ -23,7 +23,7 @@ jobs:
 
       - name: Collect changelog
         id: changelog
-        uses: ahaodev/changelog-action@main
+        uses: ahaodev/act-release-note@main
         with:
           version: ${{ github.ref_name }}
 

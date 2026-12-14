@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
       - name: Collect release notes
         id: changelog
-        uses: ahaodev/changelog-action@main
+        uses: ahaodev/act-release-note@main
         with:
           version: ${{ github.ref_name }}
       - name: Package source archive

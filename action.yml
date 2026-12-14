@@ -32,7 +32,7 @@ inputs:
     required: false
     default: 'universal'
   changelog_file:
-    description: 'Markdown release notes, for example the changelog_file output from ahaodev/changelog-action'
+    description: 'Markdown release notes, for example the changelog_file output from ahaodev/act-release-note'
     required: true
   access_token:
     description: 'Release system access token'
@@ -54,21 +54,32 @@ inputs:
     default: ''
 
 runs:
-  using: 'docker'
-  image: 'Dockerfile'
-  args:
-    - ${{ inputs.file_path }}
-    - ${{ inputs.version }}
-    - ${{ inputs.project_name }}
-    - ${{ inputs.package_name }}
-    - ${{ inputs.changelog_file }}
-    - ${{ inputs.artifact_name }}
-    - ${{ inputs.os }}
-    - ${{ inputs.arch }}
-  env:
-    # Forgejo Actions only allows the inputs context in Docker action runs.env.
-    ACCESS_TOKEN: ${{ inputs.access_token }}
-    RELEASE_URL: ${{ inputs.release_url }}
-    PMS_ACTION_REF: ${{ inputs.ref }}
-    PMS_ACTION_REF_NAME: ${{ inputs.ref_name }}
-    PMS_ACTION_SHA: ${{ inputs.sha }}
+  using: 'composite'
+  steps:
+    - name: Publish release
+      shell: bash
+      env:
+        PUBLISHER: ${{ github.action_path }}/scripts/pms-publish.sh
+        FILE_PATH: ${{ inputs.file_path }}
+        VERSION: ${{ inputs.version }}
+        PROJECT_NAME: ${{ inputs.project_name }}
+        PACKAGE_NAME: ${{ inputs.package_name }}
+        CHANGELOG_FILE: ${{ inputs.changelog_file }}
+        ARTIFACT_NAME: ${{ inputs.artifact_name }}
+        TARGET_OS: ${{ inputs.os }}
+        TARGET_ARCH: ${{ inputs.arch }}
+        ACCESS_TOKEN: ${{ inputs.access_token }}
+        RELEASE_URL: ${{ inputs.release_url }}
+        PMS_ACTION_REF: ${{ inputs.ref }}
+        PMS_ACTION_REF_NAME: ${{ inputs.ref_name }}
+        PMS_ACTION_SHA: ${{ inputs.sha }}
+      run: |
+        bash "$PUBLISHER" \
+          "$FILE_PATH" \
+          "$VERSION" \
+          "$PROJECT_NAME" \
+          "$PACKAGE_NAME" \
+          "$CHANGELOG_FILE" \
+          "$ARTIFACT_NAME" \
+          "$TARGET_OS" \
+          "$TARGET_ARCH"

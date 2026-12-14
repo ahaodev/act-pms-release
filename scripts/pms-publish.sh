@@ -17,7 +17,7 @@ ARCH="${8:-universal}"
 ACCESS_TOKEN="${ACCESS_TOKEN:-}"
 RELEASE_URL="${RELEASE_URL:-}"
 
-# GitHub-compatible Actions context values (empty for direct script/Docker usage).
+# GitHub-compatible Actions context values (empty for direct shell usage).
 GITHUB_REF_NAME="${PMS_ACTION_REF_NAME:-${GITHUB_REF_NAME:-}}"
 GITHUB_SHA="${PMS_ACTION_SHA:-${GITHUB_SHA:-}}"
 GITHUB_REF="${PMS_ACTION_REF:-${GITHUB_REF:-}}"
@@ -101,7 +101,7 @@ if ! curl --connect-timeout 5 --max-time 10 -s -I "$RELEASE_URL" >/dev/null 2>&1
     echo "⚠️  Connectivity test failed - continuing anyway"
 fi
 
-# Prepare upload with enhanced error handling for Docker environments
+# Prepare upload with clear error handling for CI runners
 echo "📤 Uploading release artifact..."
 
 # The drone_* wire field names are retained for release API compatibility.
