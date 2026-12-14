@@ -23,7 +23,7 @@ jobs:
         with:
           version: ${{ github.ref_name }}
       - name: Package source archive
-        run: git archive --format=tar.gz --prefix=pms-releaser/ HEAD > pms-releaser-source.tar.gz
+        run: git archive --format=tar.gz --prefix=act-pms-release/ HEAD > act-pms-release-source.tar.gz
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,12 +33,12 @@ jobs:
         run: |
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release edit "$RELEASE_TAG" --notes-file "$NOTES_FILE"
-            gh release upload "$RELEASE_TAG" pms-releaser-source.tar.gz --clobber
+            gh release upload "$RELEASE_TAG" act-pms-release-source.tar.gz --clobber
           else
             flags=()
             if [[ "$RELEASE_TAG" == *-* ]]; then
               flags+=(--prerelease)
             fi
             gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" \
-              --notes-file "$NOTES_FILE" "${flags[@]}" pms-releaser-source.tar.gz
+              --notes-file "$NOTES_FILE" "${flags[@]}" act-pms-release-source.tar.gz
           fi

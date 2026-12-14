@@ -1,4 +1,4 @@
-name: 'PMS Releaser'
+name: 'PMS Release'
 description: 'Upload release artifacts and Markdown release notes to a release system'
 author: 'CICD Team'
 

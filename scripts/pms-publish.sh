@@ -61,7 +61,7 @@ if ! command -v jq >/dev/null 2>&1 && ! command -v python3 >/dev/null 2>&1; then
     exit 1
 fi
 
-TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/pms-releaser.XXXXXX")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/act-pms-release.XXXXXX")
 cleanup_temp_files() {
     rm -rf -- "$TMP_DIR"
 }
@@ -109,7 +109,7 @@ echo "📤 Uploading release artifact..."
 # No --retry here: the POST is not idempotent, so a retry after a timeout could create a duplicate release.
 if HTTP_CODE=$(curl -X POST "$RELEASE_URL" \
     -H "x-access-token: $ACCESS_TOKEN" \
-    -H "User-Agent: PMS-Releaser-Script/1.0" \
+    -H "User-Agent: act-pms-release/1.0" \
     -F "file=@$FORM_FILE_PATH" \
     --form-string "version=$VERSION" \
     --form-string "project_name=$PROJECT_NAME" \

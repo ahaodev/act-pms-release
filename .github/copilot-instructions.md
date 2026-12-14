@@ -1,6 +1,6 @@
 # Repository instructions
 
-PMS Releaser is a composite shell Action that uploads release artifacts and existing Markdown changelogs to PMS. Changelog extraction and Git collection live in the separate `ahaodev/act-release-note` repository. Usage, parameters, and defaults are documented in [README.md](../README.md); keep those and `action.yml` consistent with the script.
+PMS Release is a composite shell Action that uploads release artifacts and existing Markdown changelogs to PMS. Changelog extraction and Git collection live in the separate `ahaodev/act-release-note` repository. Usage, parameters, and defaults are documented in [README.md](../README.md); keep those and `action.yml` consistent with the script.
 
 ## Files
 

@@ -1,4 +1,4 @@
-# PMS Releaser
+# PMS Release
 
 将发布制品和已有 Markdown 变更日志上传到 PMS 的 GitHub Actions / Forgejo Actions。根 Action 直接通过 shell 执行，不访问 Git。
 
@@ -16,7 +16,7 @@ bash scripts/pms-publish.sh ./app.apk v1.0.0 my-project my-package changelog.md
 
 ## Actions（GitHub Actions / Forgejo Actions）
 
-根 Action 使用 `composite` shell 直接调用 `scripts/pms-publish.sh`。GitHub Actions 与 Forgejo Actions 共用同一套定义；在 Forgejo 中将仓库引用替换为对应实例地址即可。先调用 `ahaodev/act-release-note` 生成 `changelog_file`，再传给发布 Action。使用前需完整 checkout，发布前需准备好制品。
+根 Action 使用 `composite` shell 直接调用 `scripts/pms-publish.sh`。GitHub Actions 与 Forgejo Actions 共用同一套定义；在 Forgejo 中将仓库引用替换为对应实例地址即可。先调用 `ahaodev/act-release-note` 生成 `changelog_file`，再传给发布 Action。发布前需准备好制品；示例中的 `ahaodev/act-release-note` 需要完整 checkout（`fetch-depth: 0`）。
 
 ```yaml
 steps:
@@ -27,7 +27,7 @@ steps:
     id: notes
     with:
       version: ${{ github.ref_name }}
-  - uses: ahaodev/act-pms-releaser@main
+  - uses: ahaodev/act-pms-release@main
     with:
       file_path: './app.apk'
       version: ${{ github.ref_name }}
@@ -48,9 +48,9 @@ steps:
 | `file_path` | 制品文件路径 | 必填 |
 | `version` | 发布版本，如 `v1.0.0` | 必填 |
 | `project_name` / `package_name` | PMS 项目和包名称 | 必填 |
-| `changelog_file` | Markdown 变更日志路径，可由 `ahaodev/act-release-note` 输出 | 必填 |
 | `artifact_name` | 制品显示名称 | 文件名 |
 | `os` / `arch` | 目标平台和架构 | `android` / `universal` |
+| `changelog_file` | Markdown 变更日志路径，可由 `ahaodev/act-release-note` 输出 | 必填 |
 | `access_token` / `release_url` | PMS 令牌和 API 地址 | 必填 |
 | `ref` / `ref_name` / `sha` | Actions 运行上下文，供上传时填充 `drone_*` 字段 | 回退到 `GITHUB_REF` / `GITHUB_REF_NAME` / `GITHUB_SHA` |
 
@@ -58,7 +58,6 @@ steps:
 
 - **变更日志**：由 [`ahaodev/act-release-note`](https://github.com/ahaodev/act-release-note) 生成或提取，本仓库只读取传入的 Markdown 文件。
 - **上传**：仅接受 HTTP 2xx、非 HTML 且为单个 JSON 值的响应；不重试。API 兼容字段 `drone_tag`、`drone_commit`、`drone_branch` 在 Actions 中取自运行上下文；不读取 `DRONE_*` 变量。
-- **仓库地址**：旧仓库名 `ahaodev/pms-releaser` 已改为 `ahaodev/act-pms-releaser`；旧 `ahaodev/changelog-action` 引用改为 `ahaodev/act-release-note`。
 
 ## 测试
 
