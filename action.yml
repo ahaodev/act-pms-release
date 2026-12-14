@@ -1,5 +1,5 @@
 name: 'PMS Releaser'
-description: 'Generate changelog and upload release artifacts to a release system'
+description: 'Upload release artifacts and Markdown release notes to a release system'
 author: 'CICD Team'
 
 branding:
@@ -32,9 +32,8 @@ inputs:
     required: false
     default: 'universal'
   changelog_file:
-    description: 'Existing Markdown changelog; omit to resolve CHANGELOG.md or collect Git commits'
-    required: false
-    default: ''
+    description: 'Markdown release notes, for example the changelog_file output from ahaodev/changelog-action'
+    required: true
   access_token:
     description: 'Release system access token'
     required: true
@@ -62,10 +61,10 @@ runs:
     - ${{ inputs.version }}
     - ${{ inputs.project_name }}
     - ${{ inputs.package_name }}
+    - ${{ inputs.changelog_file }}
     - ${{ inputs.artifact_name }}
     - ${{ inputs.os }}
     - ${{ inputs.arch }}
-    - ${{ inputs.changelog_file }}
   env:
     # Forgejo Actions only allows the inputs context in Docker action runs.env.
     ACCESS_TOKEN: ${{ inputs.access_token }}
