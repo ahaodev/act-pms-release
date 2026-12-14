@@ -113,11 +113,14 @@ class PmsPublishTests(unittest.TestCase):
         private.write_text('DO_NOT_UPLOAD_THIS_MARKER')
         metadata = ['@' + str(private), '<' + str(private), '@' + str(private),
                     'artifact;type=text/plain', '<linux', '@universal']
-        self.env.update(GITHUB_REF='refs/tags/@release', GITHUB_SHA='', GITHUB_REF_NAME='@release')
+        self.env.update(PMS_ACTION_REF='refs/tags/@release', PMS_ACTION_SHA='action-commit',
+                        PMS_ACTION_REF_NAME='@release')
         self.release(metadata=metadata)
         for key, value in zip(('version', 'project_name', 'package_name', 'artifact', 'os', 'arch'), metadata):
             self.assertEqual(self.server.fields[key], value.encode())
         self.assertEqual(self.server.fields['drone_tag'], b'@release')
+        self.assertEqual(self.server.fields['drone_commit'], b'action-commit')
+        self.assertEqual(self.server.fields['drone_branch'], b'@release')
         self.assertFalse(any(b'DO_NOT_UPLOAD_THIS_MARKER' in value for value in self.server.fields.values()))
 
     def test_special_file_and_temp_paths(self):

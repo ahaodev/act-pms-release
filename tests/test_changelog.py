@@ -135,8 +135,12 @@ class ChangelogTests(unittest.TestCase):
 
     def test_invalid_ci_commit_stops_collection(self):
         self.commit('fix: change')
-        self.env['GITHUB_SHA'] = 'nonexistent-commit'
-        self.collect(success=False)
+        for variable in ('GITHUB_SHA', 'PMS_ACTION_SHA'):
+            with self.subTest(variable=variable):
+                self.env.pop('GITHUB_SHA', None)
+                self.env.pop('PMS_ACTION_SHA', None)
+                self.env[variable] = 'nonexistent-commit'
+                self.collect(success=False)
 
     def test_stdout_matches_file_output_without_credentials(self):
         self.commit('feat: independent collection')

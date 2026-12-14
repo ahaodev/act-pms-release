@@ -57,3 +57,6 @@ runs:
   env:
     ACCESS_TOKEN: ${{ inputs.access_token }}
     RELEASE_URL: ${{ inputs.release_url }}
+    PMS_ACTION_REF: ${{ github.ref }}
+    PMS_ACTION_REF_NAME: ${{ github.ref_name }}
+    PMS_ACTION_SHA: ${{ github.sha }}

@@ -17,8 +17,9 @@ runs:
       env:
         RELEASE_VERSION: ${{ inputs.version }}
         COLLECTOR: ${{ github.action_path }}/../../scripts/resolve-changelog.sh
+        WORKSPACE: ${{ github.workspace }}
       run: |
-        cd "$GITHUB_WORKSPACE"
+        cd "$WORKSPACE"
         notes_dir=$(mktemp -d './.pms-changelog.XXXXXX')
         notes_file="$notes_dir/changelog.md"
         bash "$COLLECTOR" "$RELEASE_VERSION" "$notes_file"

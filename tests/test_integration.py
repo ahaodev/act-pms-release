@@ -97,7 +97,7 @@ exit "${PUBLISH_EXIT:-0}"
         action = (ROOT / 'actions/changelog/action.yml').read_text()
         command = textwrap.dedent(action.split('      run: |\n', 1)[1])
         output = self.base / 'action-output'
-        env = dict(self.env, GITHUB_WORKSPACE=str(self.base), GITHUB_OUTPUT=str(output),
+        env = dict(self.env, WORKSPACE=str(self.base), GITHUB_OUTPUT=str(output),
                    RELEASE_VERSION='v1', COLLECTOR=str(ROOT / 'scripts/resolve-changelog.sh'))
         result = subprocess.run([BASH, '-c', command], cwd=self.base, env=env,
                                 capture_output=True, text=True)
@@ -106,6 +106,12 @@ exit "${PUBLISH_EXIT:-0}"
         self.assertEqual(key, 'changelog_file')
         self.assertFalse(Path(path).is_absolute(), 'Docker Actions must reuse a workspace-relative path')
         self.assertIn('- Release v1', (self.base / path).read_text())
+
+    def test_docker_action_passes_github_compatible_context(self):
+        action = (ROOT / 'action.yml').read_text()
+        self.assertIn('PMS_ACTION_REF: ${{ github.ref }}', action)
+        self.assertIn('PMS_ACTION_REF_NAME: ${{ github.ref_name }}', action)
+        self.assertIn('PMS_ACTION_SHA: ${{ github.sha }}', action)
 
     def test_installed_command_alias_finds_sibling_scripts(self):
         alias = self.scripts / 'pms-releaser'

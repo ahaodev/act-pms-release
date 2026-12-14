@@ -88,7 +88,7 @@ generate_changelog() {
     # Resolve an actual release tag first, then the CI commit or HEAD.
     target_ref="refs/tags/$VERSION"
     if ! git rev-parse --verify --quiet "${target_ref}^{commit}" >/dev/null; then
-        target_ref="${GITHUB_SHA:-HEAD}"
+        target_ref="${PMS_ACTION_SHA:-${GITHUB_SHA:-HEAD}}"
     fi
     target_commit=$(git rev-parse --verify "${target_ref}^{commit}") || return 1
 

@@ -17,10 +17,10 @@ ARCH="${8:-universal}"
 ACCESS_TOKEN="${ACCESS_TOKEN:-}"
 RELEASE_URL="${RELEASE_URL:-}"
 
-# GitHub Actions environment variables (empty for direct script/Docker usage).
-GITHUB_REF_NAME="${GITHUB_REF_NAME:-}"
-GITHUB_SHA="${GITHUB_SHA:-}"
-GITHUB_REF="${GITHUB_REF:-}"
+# GitHub-compatible Actions context values (empty for direct script/Docker usage).
+GITHUB_REF_NAME="${PMS_ACTION_REF_NAME:-${GITHUB_REF_NAME:-}}"
+GITHUB_SHA="${PMS_ACTION_SHA:-${GITHUB_SHA:-}}"
+GITHUB_REF="${PMS_ACTION_REF:-${GITHUB_REF:-}}"
 RELEASE_TAG=""
 if [[ "$GITHUB_REF" == refs/tags/* ]]; then
     RELEASE_TAG="${GITHUB_REF#refs/tags/}"

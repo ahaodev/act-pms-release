@@ -6,7 +6,7 @@ FROM alpine/curl:latest
 # Metadata
 LABEL maintainer="CICD Team"
 LABEL description="PMS Releaser CI/CD Tool with Changelog Generation"
-LABEL version="1.0.0"
+LABEL version="0.0.8"
 
 # Install required packages
 RUN apk add --no-cache \
